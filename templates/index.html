@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Lista de Tareas</h2>
+
+<!-- FORMULARIO DE CREACIÓN -->
+<form action="/add" method="POST">
+    <input type="text" name="title" placeholder="Título" required>
+    <input type="text" name="description" placeholder="Descripción">
+    <button type="submit">Agregar</button>
+</form>
+
+<!-- LISTADO -->
+<ul>
+    {% for task in tasks %}
+    <li>
+        <strong>{{ task.title }}</strong> - {{ task.description }}
+
+        <!-- FORMULARIO PARA EDITAR -->
+        <form action="/update/{{ task.id }}" method="POST" style="display:inline;">
+            <input type="text" name="title" value="{{ task.title }}">
+            <input type="text" name="description" value="{{ task.description }}">
+            <button type="submit">Actualizar</button>
+        </form>
+
+        <a href="/delete/{{ task.id }}">Eliminar</a>
+    </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
